@@ -43,6 +43,10 @@ services:
       - --port=18080
       - --housekeeping_interval=10s
       - --allow_dynamic_housekeeping=false
+      - --docker_only=true
+      - --enable_metrics=cpu,memory
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:18080/healthz"]
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
