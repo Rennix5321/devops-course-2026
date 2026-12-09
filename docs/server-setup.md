@@ -1,6 +1,6 @@
 # Конфигурация учебного сервера
 
-VirtualBox, 4096 МБ памяти, 4 виртуальных CPU, диск 25 ГиБ. Стенд выделен в копию devops-pr5-pr8.
+VirtualBox, 2048 МБ памяти, 2 виртуальных CPU, диск 25 ГиБ. Стенд выделен в копию devops-pr5-pr8.
 Первый адаптер NAT обеспечивает исходящий доступ. Второй Host-only, адрес 192.168.56.103.
 Управление через Host-only по SSH 2222 пользователем devops с ключом Ed25519.
 Параметры SSH заданы в /etc/ssh/sshd_config.d/00-lab-hardening.conf.
@@ -14,3 +14,9 @@ Root и пароли отключены, MaxAuthTries 3. UFW запрещает 
 владелец devops, права каталогов 755, файлов 644. Сертификат /etc/ssl/certs/devops.crt,
 SAN DNS:devops.local, срок 365 дней. Закрытый ключ /etc/ssl/private/devops.key, root, 600.
 Снимок 04-nginx-https фиксирует конфигурацию HTTPS.
+
+## 9. Контейнеризация
+
+Docker и Compose, пользователь devops в группе docker. Проект в ~/app, серверный .env с правами 600.
+Flask слушает через публикацию 127.0.0.1:5000. PostgreSQL доступен внутри сети backend.
+Именованный том app_db_data хранит данные. Nginx передаёт /app/ на 127.0.0.1:5000.

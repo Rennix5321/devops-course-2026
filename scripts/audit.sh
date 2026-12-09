@@ -24,4 +24,8 @@ openssl x509 -in /etc/ssl/certs/devops.crt -checkend "${MIN_CERT_SECONDS:-259200
 check 'TLS certificate validity' 0 "$?"
 check 'No world-writable web files' '' "$(find /var/www/devops-site -type f -perm -o+w)"
 check 'TLS key mode' 600 "$(sudo stat -c %a /etc/ssl/private/devops.key)"
+check 'Docker service' active "$(systemctl is-active docker)"
+check 'PostgreSQL health' healthy "$(docker inspect -f '{{.State.Health.Status}}' app-db-1)"
+check 'Application binds loopback and PostgreSQL stays private' '' "$(ss -H -tln | awk '$4 ~ /:(5000|5432)$/ && $4 !~ /^127[.]0[.]0[.]1:/ {print $4}')"
+check 'Application environment mode' 600 "$(stat -c %a "$HOME/app/.env")"
 exit "$fail"
